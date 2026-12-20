@@ -1,0 +1,56 @@
+WAVE TEST  /  Unity 6000.5.10f1
+
+Open Assets/Vishnu/Scenes/WaveTest.unity in Unity and press Play.
+Click the Game view, then press Enter. Move with WASD, aim with the mouse,
+hold left click to shoot, R to reload, Esc to pause and Enter to restart
+after a win or loss. The test scene starts you with the team's rifle.
+Look diagonally right from the start for the blue bars around the pistol.
+Clear wave one to open the bay. Look at the pistol and press E to swap.
+
+Try this before reading the scripts
+1. In the Project panel, select Vishnu > Waves > Wave1.
+2. Note the three Walker entries. Set Break Seconds to 2, play, and clear
+   the room. Check that only the first break changes. Set it back to 5.
+3. Select Wave Arena in the Hierarchy. Expand it to find the three spawn
+   markers. In Scene view press F on one to see where it is.
+4. Let the zombies kill you. Check the defeat screen and restart.
+5. Win all three rounds to check the victory screen.
+
+Why the counter works
+WaveConfig.cs defines the settings a wave asset stores. The three assets
+list 3, 4 and 5 zombies. Repeating a prefab means another copy will spawn.
+
+WaveManager.cs runs one wave at a time. RunWaves is a coroutine. It can
+pause for the spawn interval or wait for the last kill without freezing
+the player. Instantiate makes one copy of a zombie. NavMesh.SamplePosition
+looks for walkable ground near the chosen marker.
+
+Remaining starts at the number of planned enemies. Each zombie has a
+Health component. When it dies, Health invokes onDeath. CountDeath then
+subtracts one. Kill the first Walker before the second spawns and you
+still have two left. It would be too early to start the next wave.
+
+WaveScreen.cs listens for waveStarted, waveCompleted and gameCompleted.
+Those UnityEvents update the objective and show victory. The listeners
+are added in Start, so their Inspector lists can be empty. The existing
+PlayerHealth script handles defeat. Pausing sets Time.timeScale to zero.
+
+How the gate works
+Open Barrier.shadergraph. BeamTint supplies the blue base color. Charge
+is a number that controls the brightness. Multiply scales the tint by
+that number and sends the result to Emission, which makes the bars glow.
+SupplyGate.cs sets Charge between 0.5 and 2.5 using a repeating sine wave.
+The invisible BoxCollider stops the player. The NavMeshObstacle tells
+the zombies to walk around it. The first waveCompleted event turns off
+the bars and both blockers, turns the light green and stops the pulse.
+
+Integration
+WaveTest is a separate copy of Assets/_Recovery/Main.unity. The three
+original placed zombies are disabled in this copy. WaveArena.prefab holds
+the manager, the screen and three markers. In another scene, move the
+markers onto the walkable surface, use a single player and UI manager,
+and remove any extra enemies that should count toward the waves.
+Use the team's existing project assets and preserve all .meta files.
+The shared build settings still point to the original scene. Select the
+intended scene explicitly for a build. Confirm the team's target repo
+before pushing your branch.
