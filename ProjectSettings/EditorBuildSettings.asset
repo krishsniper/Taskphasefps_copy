@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/_Recovery/Main.unity
     guid: d60fe7331d02e8f4bb44e510f31fa71e
   - enabled: 0
+    path: Assets/Waves/Scenes/WaveTest.unity
+    guid: 2ffeb24e9c0a433caa04284a759bf923
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1

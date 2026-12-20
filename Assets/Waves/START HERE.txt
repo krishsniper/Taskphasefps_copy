@@ -1,0 +1,73 @@
+WAVE TEST  /  Unity 6000.5.10f1
+
+Use the full team project on the vishnu/waves branch. If you received a
+zip containing just Assets/Vishnu, merge its Assets folder into a copy
+of the latest Taskphasefps_copy project. Keep Assets/Vishnu.meta beside
+the folder. It uses the team's existing enemies, weapons and Maps assets.
+
+Open Assets/Vishnu/Scenes/WaveTest.unity in Unity and press Play.
+Click the Game view, then press Enter. Move with WASD, aim with the mouse,
+hold left click to shoot, R to reload, Esc to pause and Enter to restart
+after a win or loss. The test scene starts you with the team's rifle.
+Look diagonally right from the start for the blue bars around the pistol.
+Clear wave one to open the bay. Look at the pistol and press E to swap.
+
+Try this before reading the scripts
+1. In the Project panel, select Vishnu > Waves > Wave1.
+2. Note the three Walker entries. Set Break Seconds to 2, play, and clear
+   the room. Check that only the first break changes. Set it back to 5.
+3. Select WaveArena in the Hierarchy. Expand it to find the four spawn
+   markers. In Scene view press F on one to see where it is.
+4. Let the zombies kill you. Check the defeat screen and restart.
+5. Face the wall behind your starting position. The two blue-lit doors
+   lead into the ventilation wing. Enemies can come from there starting
+   in wave two. Clear the third wave to see the victory screen.
+
+Why the counter works
+WaveConfig.cs defines the settings a wave asset stores. The three assets
+list 3, 4 and 5 zombies. Repeating a prefab means another copy will spawn.
+
+WaveManager.cs runs one wave at a time. RunWaves is a coroutine. It can
+pause for the spawn interval or wait for the last kill without freezing
+the player. Instantiate makes one copy of a zombie. NavMesh.SamplePosition
+looks for walkable ground near the chosen marker.
+
+Remaining starts at the number of planned enemies. Each zombie has a
+Health component. When it dies, Health invokes onDeath. CountDeath then
+subtracts one. Kill the first Walker before the second spawns and you
+still have two left. It would be too early to start the next wave.
+
+WaveScreen.cs listens for waveStarted, waveCompleted and gameCompleted.
+Those UnityEvents update the objective and show victory. The listeners
+are added in Start, so their Inspector lists can be empty. The existing
+PlayerHealth script handles defeat. Pausing sets Time.timeScale to zero.
+
+How the gate works
+Open Barrier.shadergraph. BeamTint supplies the blue base color. Charge
+is a number that controls the brightness. Multiply scales the tint by
+that number and sends the result to Emission, which makes the bars glow.
+SupplyGate.cs sets Charge between 0.5 and 2.5 using a repeating sine wave.
+The invisible BoxCollider stops the player. The NavMeshObstacle tells
+the zombies to walk around it. The first waveCompleted event turns off
+the bars and both blockers, turns the light green and stops the pulse.
+
+Team integration
+WaveTest is a separate copy of Assets/_Recovery/Main.unity. Only this
+copy disables the placed enemies and portal, and leaves out the player
+persistence component so restarting gives you a fresh player. It keeps
+the team's pickups and death screen. The restart button calls
+WaveScreen.ContinueGame. The shared scenes and build settings stay intact.
+
+WaveArena.prefab contains the manager, screen, supply bay and four spawn
+markers. For wave enemies the manager raises detection range on the
+spawned instances to cover both rooms. It leaves enemy assets unchanged.
+VentilationWing.prefab replaces Wall (2) on the east side of this layout.
+It uses Barking Dog's modular kit for the floor, fans and arches, and the
+SciFi Warehouse Kit's background rumble for ambience. WaveNavigation is
+the separate walkable surface for this layout. Re-bake it after moving
+walls. Keep the four spawn markers on connected walkable ground.
+
+For a standalone waves build, select WaveTest as the first scene in a
+local build profile. The waves demo ends after wave three. For the team
+game, gameCompleted is the event to use for the boss handoff. Replace
+the victory pause in WaveScreen with that handoff when combining levels.
