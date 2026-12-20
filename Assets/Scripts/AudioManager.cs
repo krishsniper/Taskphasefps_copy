@@ -1,27 +1,40 @@
 using UnityEngine;
-using System.Collections;
 
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
-    void Awake()
+    private AudioSource sfxSource;
+
+    private void Awake()
     {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         instance = this;
+        DontDestroyOnLoad(gameObject);
+
+        sfxSource = gameObject.AddComponent<AudioSource>();
+        sfxSource.playOnAwake = false;
+        sfxSource.spatialBlend = 0f;
     }
 
+    public void PlaySFX(AudioClip audioClip, float volume = 1f)
+    {
+        if (audioClip == null || sfxSource == null) return;
+        sfxSource.PlayOneShot(audioClip, volume);
+    }
+
+    // Keep existing calls from Gun, Enemy, PlayerHealth and PlayerMovement working.
     public void playSFX(AudioClip audioclip, float volume = 1f)
     {
-        StartCoroutine(PlaySFXCoroutine(audioclip, volume));
+        PlaySFX(audioclip, volume);
     }
 
-    IEnumerator PlaySFXCoroutine(AudioClip audioclip,float volume = 1f)
+    private void OnDestroy()
     {
-        AudioSource audioSource = gameObject.AddComponent<AudioSource>();
-        audioSource.clip = audioclip;
-        audioSource.volume = volume;
-        audioSource.Play();
-        yield return new WaitForSeconds(audioclip.length * 2f);
-        Destroy(audioSource);
+        if (instance == this) instance = null;
     }
-
 }

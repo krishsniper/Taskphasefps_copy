@@ -169,6 +169,7 @@ GameObject:
   - component: {fileID: 49062558}
   - component: {fileID: 49062560}
   - component: {fileID: 49062561}
+  - component: {fileID: 49062562}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -421,6 +422,18 @@ MonoBehaviour:
   boostDuration: 10
   speedMultiplier: 1.35
   fireRateMultiplier: 1.5
+--- !u!114 &49062562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49062550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc3281aa3004da848b6ab15b018cde61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerPersistence
 --- !u!1 &86056451
 GameObject:
   m_ObjectHideFlags: 0
