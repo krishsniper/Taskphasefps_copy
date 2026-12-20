@@ -52,6 +52,15 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    public void Heal(int amount)
+    {
+        if (health <= 0 || amount <= 0)
+            return;
+
+        health = Mathf.Min(100, health + amount);
+        UIManager.instance.SetHealthValue(health,maxHealth);
+    }
+
     public void Die()
     {
         Time.timeScale = 0f;
