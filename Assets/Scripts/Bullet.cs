@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    public float speed = 20f;
-    public float lifeTime = 3f;
+    public float speed = 15f;
+    public float lifeTime = 5f;
 
     private Rigidbody rb;
 
@@ -19,11 +19,6 @@ public class Bullet : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         Destroy(gameObject);
-    }
-
-    void Update()
-    {
-        
     }
 
 }

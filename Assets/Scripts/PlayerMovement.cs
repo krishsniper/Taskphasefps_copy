@@ -17,7 +17,11 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 moveInput;
     private bool isGrounded;
     private PlayerInput playerInput;
+
+    [SerializeField] private float speedBoostUntil;
+    [SerializeField] private float speedBoostMultiplier = 1f;
     void Start()
+
     {
         rb = GetComponent<Rigidbody>();
         playerInput = new PlayerInput();
@@ -41,6 +45,12 @@ public class PlayerMovement : MonoBehaviour
         {
             rb.AddForce(new Vector3 (0, jumpForce, 0), ForceMode.Impulse);
         }
+    }
+
+    public void ApplySpeedBoost(float multiplier, float duration)
+    {
+        speedBoostMultiplier = multiplier;
+        speedBoostUntil = Time.time + duration;
     }
 
     void CheckGround()

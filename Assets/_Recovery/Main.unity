@@ -168,6 +168,7 @@ GameObject:
   - component: {fileID: 49062557}
   - component: {fileID: 49062558}
   - component: {fileID: 49062560}
+  - component: {fileID: 49062561}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -321,7 +322,9 @@ MonoBehaviour:
     m_Bits: 8
   footStepSFX: {fileID: 8300000, guid: fcaa0a9068be8804c9ab4afed8ac94f8, type: 3}
   groundCheck: {fileID: 901693865}
-  groundDistance: 0.4
+  groundDistance: 0.04
+  speedBoostUntil: 0
+  speedBoostMultiplier: 1
 --- !u!54 &49062557
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -393,6 +396,31 @@ MonoBehaviour:
   maxHealth: 100
   health: 100
   hitSFX: {fileID: 8300000, guid: c1aad421db9e4524081433ab2a66b622, type: 3}
+--- !u!114 &49062561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49062550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5b144b3328194e4f8eae426e8197508, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerConsumables
+  healthPrefab: {fileID: 125220, guid: b69b182e2808ee94d9e7cd648177cf6c, type: 3}
+  speedPrefab: {fileID: 189414, guid: b2cbd2ec06465274aa0aba46d00df4f7, type: 3}
+  fireRatePrefab: {fileID: 168528, guid: 9e449e64357fb4e4b8f6a73b40377ca8, type: 3}
+  ammoPrefab: {fileID: 183502, guid: 4656138d9606a80408030bdc231b1233, type: 3}
+  pickupMaterial: {fileID: 0}
+  regularSpawnDelay: 8
+  regularLifetime: 25
+  healthThreshold: 70
+  healAmount: 30
+  bonusRounds: 10
+  boostDuration: 10
+  speedMultiplier: 1.35
+  fireRateMultiplier: 1.5
 --- !u!1 &86056451
 GameObject:
   m_ObjectHideFlags: 0

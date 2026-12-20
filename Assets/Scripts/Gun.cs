@@ -5,8 +5,8 @@ public class Gun : MonoBehaviour
 {
     public float reloadTime = 1f;
     public float recoilDistance = 0.1f;
-    public float fireRate = 0.15f;
-    public int magazineSize = 30;
+    public float fireRate = 0.05f;
+    public int magazineSize = 20;
 
     public GameObject bullet;
     public Transform bulletSpawnPoint;
@@ -38,6 +38,19 @@ public class Gun : MonoBehaviour
     void Update()
     {
         
+    }
+    public void ShowAmmo()
+    {
+        UIManager.instance.ammoText.text = currentAmmo.ToString() + "/" + magazineSize.ToString();
+    }
+    public bool TryAddBonusAmmo(int amount)
+    {
+        if (isReloading || amount <= 0 || currentAmmo >= magazineSize + amount)
+            return false;
+
+        currentAmmo = Mathf.Min(currentAmmo + amount, magazineSize + amount);
+        ShowAmmo();
+        return true;
     }
 
     public void Shoot()
