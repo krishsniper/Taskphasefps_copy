@@ -35,6 +35,7 @@ Transform:
   - {fileID: 1201}
   - {fileID: 1301}
   - {fileID: 3007155623803909342}
+  - {fileID: 6051126936346556854}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1002
@@ -57,6 +58,7 @@ MonoBehaviour:
   - {fileID: 1101}
   - {fileID: 1201}
   - {fileID: 1301}
+  - {fileID: 6051126936346556854}
   waveStarted:
     m_PersistentCalls:
       m_Calls: []
@@ -443,7 +445,7 @@ GameObject:
   - component: {fileID: 8786967858992242456}
   - component: {fileID: 3543323474162187779}
   - component: {fileID: 6673221556288349746}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Back wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -649,6 +651,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &3339063986803718370
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6051126936346556854}
+  m_Layer: 0
+  m_Name: Spawn 4 - Ventilation
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6051126936346556854
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3339063986803718370}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 116.5, y: 0.5, z: 12}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1001}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4246734987836347455
 GameObject:
   m_ObjectHideFlags: 0
@@ -662,7 +695,7 @@ GameObject:
   - component: {fileID: 6803937842763597634}
   - component: {fileID: 6242504924562010399}
   - component: {fileID: 2666109512943998643}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Right wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -791,7 +824,7 @@ GameObject:
   - component: {fileID: 5981018183732212921}
   - component: {fileID: 3406620254531643618}
   - component: {fileID: 6419225045600304076}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Left wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1611,7 +1644,7 @@ GameObject:
   - component: {fileID: 5044148772615361560}
   - component: {fileID: 2350190671473801435}
   - component: {fileID: 8804670830559622386}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Roof
   m_TagString: Untagged
   m_Icon: {fileID: 0}

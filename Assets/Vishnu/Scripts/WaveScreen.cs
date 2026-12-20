@@ -18,7 +18,8 @@ public class WaveScreen : MonoBehaviour
         manager = GetComponent<WaveManager>();
         player = FindAnyObjectByType<PlayerHealth>();
         shooter = FindAnyObjectByType<PlayerShooting>();
-        manager.waveStarted.AddListener(() => objective = "Clear the arena");
+        manager.waveStarted.AddListener(() =>
+            objective = manager.WaveNumber == 1 ? "Clear the arena" : "Check both rooms");
         manager.waveCompleted.AddListener(() => objective = "Wave clear");
         manager.gameCompleted.AddListener(() => Show(ScreenState.Victory));
 
@@ -52,12 +53,15 @@ public class WaveScreen : MonoBehaviour
             manager.StopAllCoroutines();
         }
         if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            if (state == ScreenState.Playing) Show(ScreenState.Paused);
-            else if (state == ScreenState.Paused) Show(ScreenState.Playing);
-        }
+            TogglePause();
         if (Input.GetKeyDown(KeyCode.Return) && state != ScreenState.Playing)
             ContinueGame();
+    }
+
+    public void TogglePause()
+    {
+        if (state == ScreenState.Playing) Show(ScreenState.Paused);
+        else if (state == ScreenState.Paused) Show(ScreenState.Playing);
     }
 
     public void ContinueGame()
@@ -91,8 +95,9 @@ public class WaveScreen : MonoBehaviour
         title.normal.textColor = Color.white;
         if (state == ScreenState.Playing)
         {
+            string clear = manager.WaveNumber == 1 ? "Supply bay unlocked" : "Wave clear";
             string message = manager.BreakLeft > 0
-                ? $"Wave clear   /   Next wave in {manager.BreakLeft}s"
+                ? $"{clear}   /   Next wave in {manager.BreakLeft}s"
                 : $"Wave {manager.WaveNumber}/{manager.waves.Length}   /   {objective}   /   {manager.Remaining} left";
             GUI.Box(new Rect(centre - 235, 15, 470, 46), "");
             GUI.Label(new Rect(centre - 235, 15, 470, 46), manager.Error ?? message, title);

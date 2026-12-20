@@ -57,6 +57,9 @@ public class WaveManager : MonoBehaviour
                     yield break;
                 }
                 Health zombie = Instantiate(wave.enemies[i], position, Quaternion.identity);
+                // A player in the far wing must still be in range of this wave.
+                if (zombie.TryGetComponent(out ZombieAI ai))
+                    ai.detectionRange = Mathf.Max(ai.detectionRange, 80f);
                 zombie.onDeath.AddListener(CountDeath);
             }
 
