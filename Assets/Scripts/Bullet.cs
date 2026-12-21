@@ -1,28 +1,39 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class Bullet : MonoBehaviour
 {
     public float speed = 15f;
-    public float lifetime = 5f;
-    public int damage = 10;
+    [FormerlySerializedAs("lifeTime")] public float lifetime = 5f;
+    [FormerlySerializedAs("bossDamage")] public int damage = 10;
+    bool spent;
 
-    private Rigidbody rb;
-
-    private void Start()
+    void Start()
     {
-        rb = GetComponent<Rigidbody>();
-        rb.linearVelocity = -transform.right * speed;
+        GetComponent<Rigidbody>().linearVelocity = -transform.right * speed;
         Destroy(gameObject, lifetime);
     }
 
-    private void OnCollisionEnter(Collision collision)
+    void OnCollisionEnter(Collision collision)
     {
-        var boss = collision.gameObject.GetComponentInParent<SimpleMonsterAI>();
-        if (boss != null)
+        if (spent) return;
+        spent = true;
+        var target = collision.collider;
+        var second = target.GetComponentInParent<FleshBloomPhase2>();
+        var first = target.GetComponentInParent<MonsterPSXPhase1>();
+        if (second) second.TakeDamage(damage);
+        else if (first) first.TakeDamage(damage);
+        else
         {
-            boss.TakeDamage(damage);
+            // Support other scenes still using the original SimpleMonsterAI component.
+            for (var t = target.transform; t; t = t.parent)
+            {
+                var old = t.GetComponent("SimpleMonsterAI");
+                if (!old) continue;
+                old.SendMessage("TakeDamage", damage);
+                break;
+            }
         }
-
         Destroy(gameObject);
     }
 }

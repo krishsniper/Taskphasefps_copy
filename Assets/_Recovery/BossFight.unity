@@ -956,6 +956,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Tile 02
       objectReference: {fileID: 0}
+    - target: {fileID: 2796068601526596500, guid: aae952dc76387e84287a598d901b120d, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6844,6 +6848,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 32b237167998f7a48b552283c4d8aec2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1460018279}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 32b237167998f7a48b552283c4d8aec2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1460018280}
   m_SourcePrefab: {fileID: 100100000, guid: 32b237167998f7a48b552283c4d8aec2, type: 3}
 --- !u!1 &1460018276 stripped
 GameObject:
@@ -6865,7 +6872,7 @@ Animator:
   m_GameObject: {fileID: 1460018276}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 087d204b23b27f047a583582c3dcd571, type: 2}
+  m_Controller: {fileID: 9100000, guid: b8ead2389937c1c4087119c284b44404, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -6901,7 +6908,36 @@ CharacterController:
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &1460018280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1460018276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43c3216367b5520428ba54a72d91f628, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FleshBloomPhase2
+  player: {fileID: 0}
+  maxHealth: 150
+  detectionRange: 12
+  walkSpeed: 2
+  runSpeed: 4.5
+  runBeyond: 4
+  damage: 25
+  attackRange: 3
+  attackCooldown: 0.45
+  hitTime: 0.78
+  playerDamageMethod: TakeDamage
+  reactToHits: 1
+  flinchCooldown: 3
+  eatSeconds: 1
+  riseSeconds: 0.6
+  corpseSeconds: 3
+  nextScene: 
 --- !u!1001 &1508906169
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7672,6 +7708,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 133e88f37646d3d41a3e7a4d55b75dbe, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1939149972}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 133e88f37646d3d41a3e7a4d55b75dbe, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1939149973}
   m_SourcePrefab: {fileID: 100100000, guid: 133e88f37646d3d41a3e7a4d55b75dbe, type: 3}
 --- !u!1 &1939149967 stripped
 GameObject:
@@ -7718,7 +7757,7 @@ Animator:
   m_GameObject: {fileID: 1939149967}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 61a0655a628004c48ba335633107a88d, type: 2}
+  m_Controller: {fileID: 9100000, guid: 6f63d429344e2904fb69dbcf57cfc082, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -7737,16 +7776,16 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1939149967}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1671d71ffd093d0448ae4f9ed5347e3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimpleMonsterAI
   player: {fileID: 0}
   detectionRange: 12
-  attackRange: 1.5
+  attackRange: 3
   walkSpeed: 1.2
-  runSpeed: 3.5
+  runSpeed: 2.5
   damage: 15
   maxHealth: 300
   phaseTwoAnimator: {fileID: 1460018278}
@@ -7756,12 +7795,9 @@ MonoBehaviour:
   riseIdleClip: {fileID: 289215390949024485, guid: 32b237167998f7a48b552283c4d8aec2, type: 3}
   protectTransformation: 1
   transformationFX: {fileID: 984891312}
-  swapAfter: 2
   eatSeconds: 2.4
-  fxLeadSeconds: 0.45
   corpseSeconds: 3
   deathClip: {fileID: 5840497877237013036, guid: 32b237167998f7a48b552283c4d8aec2, type: 3}
-  logDamage: 1
   deathStateName: Death
   riseSeconds: 0.6
   screamDistance: 7
@@ -7769,6 +7805,39 @@ MonoBehaviour:
   screamCooldown: 6
   screamDamage: 20
   playerDamageMethod: TakeDamage
+--- !u!114 &1939149973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1939149967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4999dfae7546464e9c8c82b565de7e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MonsterPSXPhase1
+  player: {fileID: 0}
+  maxHealth: 150
+  detectionRange: 12
+  walkSpeed: 1.2
+  runSpeed: 3.5
+  runBeyond: 4
+  damage: 15
+  attackRange: 1.5
+  attackCooldown: 0.69
+  playerDamageMethod: TakeDamage
+  voice: {fileID: 0}
+  screamSound: {fileID: 0}
+  screamDamage: 20
+  screamDistance: 7
+  secondsFar: 3
+  screamCooldown: 6
+  phase2: {fileID: 1460018280}
+  transformationFX: {fileID: 984891312}
+  swapAfter: 2
+  fxLeadSeconds: 0.45
+  fxLifetime: 3
 --- !u!1001 &2038905653
 PrefabInstance:
   m_ObjectHideFlags: 0

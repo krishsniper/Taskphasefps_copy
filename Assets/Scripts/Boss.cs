@@ -40,14 +40,14 @@ public class SimpleMonsterAI : MonoBehaviour
     [Header("Transformation")]
     [Tooltip("Optional non-looping particle burst on the main boss root or a separate child.")]
     public ParticleSystem transformationFX;
-    [Range(0.5f, 5f)] public float swapAfter = 2f;
+    [Range(0.5f, 5f)] private float swapAfter = 2f;
     [Range(0.6f, 6f)] public float eatSeconds = 2.4f;
-    [Min(0f)] public float fxLeadSeconds = 0.45f;
+    [Min(0f)] private float fxLeadSeconds = 0.45f;
     [Header("Death")]
     [Min(0f)] public float corpseSeconds = 3f;
     [Tooltip("Drag the death mutant zombie animation clip from the expanded FLESHBLOOM FBX here.")]
     public AnimationClip deathClip;
-    public bool logDamage = true;
+    private bool logDamage = true;
     PlayableGraph deathGraph;
     public string deathStateName = "Death";
     [Header("Return to combat")]
