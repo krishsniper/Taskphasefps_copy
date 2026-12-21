@@ -7,10 +7,14 @@ public class WaveManager : MonoBehaviour
 {
     public WaveConfig[] waves;
     public Transform[] spawnPoints;
+    [Tooltip("Optional. All portals unlock after the last wave. The HUD points to the first.")]
+    public GameObject[] bossPortals = new GameObject[0];
     public UnityEvent waveStarted = new UnityEvent();
     public UnityEvent waveCompleted = new UnityEvent();
     public UnityEvent gameCompleted = new UnityEvent();
 
+    public bool HasBossPortal => bossPortals.Length > 0 && bossPortals[0] != null;
+    public bool Cleared { get; private set; }
     public int WaveNumber { get; private set; }
     public int Remaining { get; private set; }
     public int BreakLeft { get; private set; }
@@ -18,6 +22,13 @@ public class WaveManager : MonoBehaviour
 
     private PlayerHealth player;
     private bool started;
+
+    private void Awake()
+    {
+        // Keep the team's level triggers in charge of the actual scene change.
+        foreach (GameObject portal in bossPortals)
+            if (portal) portal.SetActive(false);
+    }
 
     public void Begin()
     {
@@ -57,7 +68,7 @@ public class WaveManager : MonoBehaviour
                     yield break;
                 }
                 Health zombie = Instantiate(wave.enemies[i], position, Quaternion.identity);
-                // A player in the far wing must still be in range of this wave.
+                // Keep enemies engaged even across the arena.
                 if (zombie.TryGetComponent(out ZombieAI ai))
                     ai.detectionRange = Mathf.Max(ai.detectionRange, 80f);
                 zombie.onDeath.AddListener(CountDeath);
@@ -74,6 +85,9 @@ public class WaveManager : MonoBehaviour
             }
         }
 
+        Cleared = true;
+        foreach (GameObject portal in bossPortals)
+            if (portal) portal.SetActive(true);
         gameCompleted.Invoke();
     }
 
