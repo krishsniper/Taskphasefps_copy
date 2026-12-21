@@ -19,7 +19,7 @@ public class PlayerMovement : MonoBehaviour
     private PlayerInput playerInput;
 
     [SerializeField] private float speedBoostUntil;
-    [SerializeField] private float speedBoostMultiplier = 1f;
+    [SerializeField] private float speedBoostMultiplier = 1.25f;
     void Start()
 
     {

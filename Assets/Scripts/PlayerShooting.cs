@@ -6,7 +6,7 @@ public class PlayerShooting : MonoBehaviour
     public bool isHoldingShoot = false;
     public Transform gunHolder;
     private float fireRateBoostUntil;
-    private float fireRateBoostMultiplier = 1f;
+    private float fireRateBoostMultiplier = 0.6f;
 
     void OnShoot()
     {
