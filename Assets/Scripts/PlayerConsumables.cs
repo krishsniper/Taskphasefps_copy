@@ -9,13 +9,13 @@ public class PlayerConsumables : MonoBehaviour
     [SerializeField] private GameObject ammoPrefab;
     [SerializeField] private Material pickupMaterial;
     [SerializeField] private float regularSpawnDelay = 8f;
-    [SerializeField] private float regularLifetime = 25f;
+    [SerializeField] private float regularLifetime = 8f;
     [SerializeField] private int healthThreshold = 70;
-    [SerializeField] private int healAmount = 30;
+    [SerializeField] private int healAmount = 35;
     [SerializeField] private int bonusRounds = 10;
-    [SerializeField] private float boostDuration = 10f;
-    [SerializeField] private float speedMultiplier = 1.35f;
-    [SerializeField] private float fireRateMultiplier = 1.5f;
+    [SerializeField] private float boostDuration = 5f;
+    [SerializeField] private float speedMultiplier = 1.75f;
+    [SerializeField] private float fireRateMultiplier = 3f;
 
     [SerializeField] private float PickupHeight = 0.6f;
 

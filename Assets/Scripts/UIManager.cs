@@ -15,12 +15,25 @@ public class UIManager : MonoBehaviour
     public Gradient healthGradient;
 
 
-    
     private void Awake()
     {
-        Time.timeScale = 1f;
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         instance = this;
+        // UIManager is on the root HUD Canvas in Main.
+        DontDestroyOnLoad(gameObject);
+        Time.timeScale = 1f;
     }
+
+    private void OnDestroy()
+    {
+        if (instance == this) instance = null;
+    }
+
     public void InstantiateHitUI()
     {
         Instantiate(hitUI,transform);
@@ -47,3 +60,4 @@ public class UIManager : MonoBehaviour
         healthBar.color = healthGradient.Evaluate(healthRatio);
     }
 }
+
