@@ -17,7 +17,9 @@ public class PlayerConsumables : MonoBehaviour
     [SerializeField] private float speedMultiplier = 1.35f;
     [SerializeField] private float fireRateMultiplier = 1.5f;
 
-    [SerializeField] private const float PickupHeight = 0.6f;
+    [SerializeField] private float PickupHeight = 0.6f;
+
+    [SerializeField] private AudioClip pickupSFX;
     private const float CollectRadius = 0.9f;
 
     private enum Kind { Speed, FireRate, Ammo, Health }
@@ -33,6 +35,11 @@ public class PlayerConsumables : MonoBehaviour
     private float nextHealthAttempt;
     private float nextRegularSpawn;
     private float regularExpires;
+
+    [SerializeField] private float healthScale = 2f;
+    [SerializeField] private float speedScale = 2f;
+    [SerializeField] private float fireRateScale = 2f;
+    [SerializeField] private float ammoScale = 0.5f;
 
     private void Awake()
     {
@@ -72,6 +79,7 @@ public class PlayerConsumables : MonoBehaviour
             if (CanCollect(healthPickup))
             {
                 playerHealth.Heal(healAmount);
+                AudioManager.instance?.PlaySFX(pickupSFX, 0.5f);
                 Destroy(healthPickup);
                 healthPickup = null;
             }
@@ -92,7 +100,15 @@ public class PlayerConsumables : MonoBehaviour
     {
         if (regularPickup != null)
         {
-            if (Time.time >= regularExpires || (CanCollect(regularPickup) && ApplyRegularBoost()))
+            bool expired = Time.time >= regularExpires;
+            bool collected = !expired && CanCollect(regularPickup) && ApplyRegularBoost();
+
+            if (collected)
+            {
+                AudioManager.instance?.PlaySFX(pickupSFX, 0.5f);
+            }
+
+            if (expired || collected)
             {
                 Destroy(regularPickup);
                 regularPickup = null;
@@ -200,7 +216,13 @@ public class PlayerConsumables : MonoBehaviour
             GameObject model = Instantiate(prefab, position,
              prefab.transform.rotation, pickup.transform);
 
-            model.transform.localScale *= 2f;
+            model.transform.localScale *= kind switch
+            {
+                Kind.Health => healthScale,
+                Kind.Speed => speedScale,
+                Kind.FireRate => fireRateScale,
+                _ => ammoScale
+            };
             foreach (Collider collider in model.GetComponentsInChildren<Collider>(true))
                 collider.enabled = false;
             foreach (Rigidbody body in model.GetComponentsInChildren<Rigidbody>(true))

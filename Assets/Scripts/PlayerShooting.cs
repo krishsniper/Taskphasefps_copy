@@ -6,7 +6,7 @@ public class PlayerShooting : MonoBehaviour
     public bool isHoldingShoot = false;
     public Transform gunHolder;
     private float fireRateBoostUntil;
-    private float fireRateBoostMultiplier = 0.6f;
+    private float fireRateBoostMultiplier = 1f;
 
     void OnShoot()
     {
@@ -37,7 +37,8 @@ public class PlayerShooting : MonoBehaviour
     {
         if(isHoldingShoot && gun != null)
         {
-            gun.Shoot();
+            float multiplier = Time.time < fireRateBoostUntil ? fireRateBoostMultiplier: 1f;
+            gun.Shoot(multiplier);
         }
     }
     public void OnDrop()

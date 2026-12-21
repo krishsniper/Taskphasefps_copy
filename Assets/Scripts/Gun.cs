@@ -53,7 +53,7 @@ public class Gun : MonoBehaviour
         return true;
     }
 
-    public void Shoot()
+    public void Shoot(float shotsPerSecondMultiplier = 1f)
     {
         if (isReloading) return;
         if(Time.time<nextTimeToFire) return;
@@ -63,7 +63,7 @@ public class Gun : MonoBehaviour
             StartCoroutine(Reload());
             return;
         }
-        nextTimeToFire = Time.time + fireRate;
+        nextTimeToFire = Time.time + fireRate / shotsPerSecondMultiplier;
         currentAmmo--;
         UIManager.instance.ammoText.text = currentAmmo.ToString() + "/" + magazineSize.ToString();
 

@@ -674,14 +674,20 @@ MonoBehaviour:
   fireRatePrefab: {fileID: 168528, guid: 9e449e64357fb4e4b8f6a73b40377ca8, type: 3}
   ammoPrefab: {fileID: 183502, guid: 4656138d9606a80408030bdc231b1233, type: 3}
   pickupMaterial: {fileID: 0}
-  regularSpawnDelay: 8
-  regularLifetime: 25
+  regularSpawnDelay: 6
+  regularLifetime: 12
   healthThreshold: 70
-  healAmount: 30
+  healAmount: 40
   bonusRounds: 10
-  boostDuration: 10
-  speedMultiplier: 1.35
-  fireRateMultiplier: 1.5
+  boostDuration: 7.5
+  speedMultiplier: 2
+  fireRateMultiplier: 2.25
+  PickupHeight: 0.6
+  pickupSFX: {fileID: 8300000, guid: c1aad421db9e4524081433ab2a66b622, type: 3}
+  healthScale: 3.5
+  speedScale: 4
+  fireRateScale: 3.5
+  ammoScale: 1.25
 --- !u!114 &49062562
 MonoBehaviour:
   m_ObjectHideFlags: 0
