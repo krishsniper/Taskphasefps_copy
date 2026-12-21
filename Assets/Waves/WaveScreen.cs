@@ -18,10 +18,10 @@ public class WaveScreen : MonoBehaviour
         manager = GetComponent<WaveManager>();
         player = FindAnyObjectByType<PlayerHealth>();
         shooter = FindAnyObjectByType<PlayerShooting>();
-        manager.waveStarted.AddListener(() =>
-            objective = manager.WaveNumber == 1 ? "Clear the arena" : "Check both rooms");
+        manager.waveStarted.AddListener(() => objective = "Clear the arena");
         manager.waveCompleted.AddListener(() => objective = "Wave clear");
-        manager.gameCompleted.AddListener(() => Show(ScreenState.Victory));
+        if (!manager.HasBossPortal)
+            manager.gameCompleted.AddListener(() => Show(ScreenState.Victory));
 
         if (startingGun && shooter && !shooter.gun)
         {
@@ -51,11 +51,25 @@ public class WaveScreen : MonoBehaviour
         {
             Show(ScreenState.Defeat);
             manager.StopAllCoroutines();
+
+            // Weapon pickups raycast every frame, even when time is paused.
+            // Stop them before the HUD destroys the camera during restart.
+            foreach (Pickup pickup in FindObjectsByType<Pickup>())
+                if (pickup.gameObject.scene == gameObject.scene)
+                    pickup.enabled = false;
         }
         if (Input.GetKeyDown(KeyCode.Escape))
             TogglePause();
         if (Input.GetKeyDown(KeyCode.Return) && state != ScreenState.Playing)
             ContinueGame();
+    }
+
+    private void LateUpdate()
+    {
+        // The persistent HUD resumes time at the end of an async restart.
+        // Keep the new menu paused until the player presses Start.
+        if (state == ScreenState.Menu && Time.timeScale != 0f)
+            Show(ScreenState.Menu);
     }
 
     public void TogglePause()
@@ -72,8 +86,17 @@ public class WaveScreen : MonoBehaviour
             manager.Begin();
             return;
         }
+        if (manager.HasBossPortal && UIManager.instance)
+        {
+            UIManager.instance.RestartGame();
+            return;
+        }
+
+        // The standalone demo reloads itself, including its own restart button.
         Time.timeScale = 1f;
         Scene scene = SceneManager.GetActiveScene();
+        if (UIManager.instance && UIManager.instance.gameObject.scene != scene)
+            SceneManager.MoveGameObjectToScene(UIManager.instance.transform.root.gameObject, scene);
 #if UNITY_EDITOR
         if (scene.buildIndex < 0)
         {
@@ -83,6 +106,15 @@ public class WaveScreen : MonoBehaviour
         }
 #endif
         SceneManager.LoadScene(scene.buildIndex);
+    }
+
+    private string PortalObjective()
+    {
+        Vector3 offset = manager.bossPortals[0].transform.position - player.transform.position;
+        offset.y = 0f;
+        float angle = Vector3.SignedAngle(player.transform.forward, offset, Vector3.up);
+        string direction = Mathf.Abs(angle) < 15f ? "Ahead" : angle < 0 ? "Turn left" : "Turn right";
+        return $"Enter boss portal   /   {direction}   /   {offset.magnitude:0} m";
     }
 
     private void OnGUI()
@@ -95,10 +127,12 @@ public class WaveScreen : MonoBehaviour
         title.normal.textColor = Color.white;
         if (state == ScreenState.Playing)
         {
-            string clear = manager.WaveNumber == 1 ? "Supply bay unlocked" : "Wave clear";
+            string clear = !manager.HasBossPortal && manager.WaveNumber == 1 ? "Supply bay unlocked" : "Wave clear";
             string message = manager.BreakLeft > 0
                 ? $"{clear}   /   Next wave in {manager.BreakLeft}s"
                 : $"Wave {manager.WaveNumber}/{manager.waves.Length}   /   {objective}   /   {manager.Remaining} left";
+            if (manager.Cleared && manager.HasBossPortal)
+                message = PortalObjective();
             GUI.Box(new Rect(centre - 235, 15, 470, 46), "");
             GUI.Label(new Rect(centre - 235, 15, 470, 46), manager.Error ?? message, title);
             return;

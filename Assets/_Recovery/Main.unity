@@ -5816,6 +5816,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Runner
       objectReference: {fileID: 0}
+    - target: {fileID: 496667111071014277, guid: b86e0445bebc4144d88de9c77b3ec835, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 986099991555704639, guid: b86e0445bebc4144d88de9c77b3ec835, type: 3}
       propertyPath: m_LocalPosition.x
       value: -48.68
@@ -6193,6 +6197,10 @@ PrefabInstance:
     - target: {fileID: 496667111071014277, guid: eb10ff1c4bcfe854d98f0935f169a2d7, type: 3}
       propertyPath: m_Name
       value: Spitter
+      objectReference: {fileID: 0}
+    - target: {fileID: 496667111071014277, guid: eb10ff1c4bcfe854d98f0935f169a2d7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 986099991555704639, guid: eb10ff1c4bcfe854d98f0935f169a2d7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10127,6 +10135,175 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 32467b8dc355cd04da356b17dbac4f29, type: 3}
+--- !u!1001 &1401075642
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1000, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_Name
+      value: WaveArena
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1002, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: bossPortals.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1002, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: 'bossPortals.Array.data[0]'
+      value:
+      objectReference: {fileID: 1205010867}
+    - target: {fileID: 1002, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: 'bossPortals.Array.data[1]'
+      value:
+      objectReference: {fileID: 673911574}
+    - target: {fileID: 1100, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_Name
+      value: Spawn 1 - East aisle
+      objectReference: {fileID: 0}
+    - target: {fileID: 1101, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1101, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 1101, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1200, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_Name
+      value: Spawn 2 - West approach
+      objectReference: {fileID: 0}
+    - target: {fileID: 1201, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -8.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1201, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 1201, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1300, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_Name
+      value: Spawn 3 - North floor
+      objectReference: {fileID: 0}
+    - target: {fileID: 1301, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1301, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 1301, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 8.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3007155623803909342, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 3007155623803909342, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 3007155623803909342, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3007155623803909342, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -8.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 3007155623803909342, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3007155623803909342, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3007155623803909342, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3007155623803909342, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3339063986803718370, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_Name
+      value: Spawn 4 - South corner
+      objectReference: {fileID: 0}
+    - target: {fileID: 5843873908159897287, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_Name
+      value: Boss portal gate
+      objectReference: {fileID: 0}
+    - target: {fileID: 6051126936346556854, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -15
+      objectReference: {fileID: 0}
+    - target: {fileID: 6051126936346556854, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 6051126936346556854, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -10
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 64087d15967d4ba09a0e81686ef54a29, type: 3}
 --- !u!1001 &1404914898
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13386,6 +13563,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Walker
       objectReference: {fileID: 0}
+    - target: {fileID: 496667111071014277, guid: 0d60e309ce05dbe47a2ab506d2359db0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 986099991555704639, guid: 0d60e309ce05dbe47a2ab506d2359db0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 71.97526
@@ -14813,3 +14994,4 @@ SceneRoots:
   - {fileID: 1205010873}
   - {fileID: 599376157}
   - {fileID: 2075874929}
+  - {fileID: 1401075642}

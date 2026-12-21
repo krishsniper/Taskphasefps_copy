@@ -10,7 +10,10 @@ public class SupplyGate : MonoBehaviour
     private void Start()
     {
         WaveManager manager = GetComponentInParent<WaveManager>();
-        manager.waveCompleted.AddListener(Unlock);
+        if (manager.HasBossPortal)
+            manager.gameCompleted.AddListener(Unlock);
+        else
+            manager.waveCompleted.AddListener(Unlock);
         strips = beams.GetComponentsInChildren<Renderer>();
         properties = new MaterialPropertyBlock();
     }
@@ -26,7 +29,9 @@ public class SupplyGate : MonoBehaviour
 
     private void Unlock()
     {
-        GetComponentInParent<WaveManager>().waveCompleted.RemoveListener(Unlock);
+        WaveManager manager = GetComponentInParent<WaveManager>();
+        manager.waveCompleted.RemoveListener(Unlock);
+        manager.gameCompleted.RemoveListener(Unlock);
         beams.SetActive(false);
         indicator.color = Color.green;
         enabled = false;
