@@ -34,7 +34,7 @@ public class MonsterPSXPhase1 : MonoBehaviour
     BossClipPlayer motion;
     CharacterController motor;
     [Header("Optional clip overrides (auto-read from Animator)")]
-    public AnimationClip idleClip, walkClip, runClip, attackClip, screamClip, wallClip;
+    private AnimationClip idleClip, walkClip, runClip, attackClip, screamClip, wallClip;
     bool changing, alerted;
     float lockedUntil, nextAttack, nextSearch, nextScream, farSince = -1;
     const float Swing = 1.21f;

@@ -30,7 +30,7 @@ public class FleshBloomPhase2 : MonoBehaviour
     BossClipPlayer motion;
     CharacterController motor;
     [Header("Optional clip overrides (auto-read from Animator)")]
-    public AnimationClip idleClip, walkClip, runClip, attackClip, hitClip, eatClip, deathClip;
+    private AnimationClip idleClip, walkClip, runClip, attackClip, hitClip, eatClip, deathClip;
     bool fighting, dead, arriving;
     Vector3 arrivalPoint;
     Quaternion arrivalRotation;
